@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0606;
+  --foreground: #f5ece4;
+  --accent: #ff5b2b;
+  --accent-soft: #ff8a4c;
+  --muted: #b6a89c;
+  --surface: #15100c;
+  --border: #2a1d16;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+body {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: #0a0606;
+}
+
+.grid-bg {
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(255, 91, 43, 0.18), transparent 60%),
+    linear-gradient(to bottom, transparent, rgba(255, 91, 43, 0.04) 40%, transparent 80%),
+    linear-gradient(to right, rgba(255, 138, 76, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 138, 76, 0.06) 1px, transparent 1px);
+  background-size: auto, auto, 56px 56px, 56px 56px;
+}
+
+.shine {
+  background: linear-gradient(120deg, var(--accent-soft), #fff7ee 50%, var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.claw {
+  filter: drop-shadow(0 12px 40px rgba(255, 91, 43, 0.35));
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(0.5deg); }
+}
+
+.float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.6; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+.pulse-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1px solid var(--accent);
+  animation: pulse-ring 2.5s ease-out infinite;
+}
